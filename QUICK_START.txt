@@ -1,0 +1,139 @@
+========================================
+FOODLOOP DJANGO BACKEND - QUICK START
+========================================
+
+STEP 1: Install MySQL
+----------------------
+Download MySQL Community Server
+Set root password during installation
+
+STEP 2: Create Database
+------------------------
+Open MySQL Workbench or command line:
+
+CREATE DATABASE foodloop_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+STEP 3: Install Dependencies
+-----------------------------
+cd foodloop_backend
+pip install django mysqlclient
+
+STEP 4: Update Password
+------------------------
+Edit foodloop_backend/settings.py
+Change 'your_password' to your MySQL root password
+
+STEP 5: Run Migrations
+-----------------------
+python manage.py makemigrations
+python manage.py migrate
+
+STEP 6: Create Admin (Optional)
+--------------------------------
+python manage.py createsuperuser
+
+STEP 7: Run Server
+------------------
+python manage.py runserver
+
+STEP 8: Access Application
+---------------------------
+Open browser: http://127.0.0.1:8000
+
+========================================
+PROJECT STRUCTURE
+========================================
+
+foodloop_backend/
+├── foodloop_backend/
+│   ├── settings.py (MySQL config here)
+│   └── urls.py
+├── foodapp/
+│   ├── models.py (Database models)
+│   ├── views.py (API endpoints)
+│   ├── urls.py (URL routing)
+│   └── admin.py (Admin panel)
+├── templates/
+│   └── index.html (Frontend)
+├── static/
+│   ├── styles.css
+│   ├── app.js
+│   └── images
+└── manage.py
+
+========================================
+MODELS CREATED
+========================================
+
+1. User - User accounts
+2. Donation - Food donations
+3. Request - Pickup requests
+4. ReceiverInfo - Receiver details
+5. Review - Feedback and ratings
+6. Notification - User notifications
+
+========================================
+API ENDPOINTS
+========================================
+
+Authentication:
+- POST /api/register/
+- POST /api/login/
+
+Donations:
+- POST /api/donations/create/
+- GET /api/donations/list/
+- POST /api/donations/cancel/
+
+Requests:
+- POST /api/requests/create/
+- GET /api/requests/list/
+- POST /api/requests/accept/
+- POST /api/requests/reject/
+
+Receiver:
+- POST /api/receiver/save/
+- GET /api/receiver/get/
+
+Reviews:
+- POST /api/reviews/submit/
+- GET /api/reviews/list/
+
+Notifications:
+- GET /api/notifications/list/
+- POST /api/notifications/mark-read/
+- POST /api/notifications/clear/
+
+Admin:
+- GET /api/admin/stats/
+
+========================================
+IMPORTANT NOTES
+========================================
+
+✓ No CORS needed (same port)
+✓ No Django REST Framework
+✓ Pure Django with JsonResponse
+✓ Frontend served from Django
+✓ All on http://127.0.0.1:8000
+✓ MySQL database only
+
+========================================
+TROUBLESHOOTING
+========================================
+
+If mysqlclient fails:
+  pip install pymysql
+  Add to foodloop_backend/__init__.py:
+    import pymysql
+    pymysql.install_as_MySQLdb()
+
+If migrations fail:
+  python manage.py makemigrations foodapp
+  python manage.py migrate
+
+If static files don't load:
+  Check settings.py STATIC_URL
+  Verify files in static/ folder
+
+========================================
